@@ -5,7 +5,7 @@
 
 % Add lecture content here.
 
-\subsection{Population and sample principal components}
+\subsection{Population principal components}
 
 \begin{definition}
     Let $X \in \R^p$ be a random vector with mean $\mu = \E[X]$ and covariance matrix $\Sigma = \Cov(X)$. 
@@ -13,40 +13,124 @@
     \begin{equation}
         v_1 \in \arg \max_{v \in \R^p, \|v\|_2 = 1} \Var(X^{\top} v) 
     \end{equation}
-
-    Calculation that this is $v^{\top} \Sigma v$ maximization. 
-
-    The \textbf{second population principal component direction} is a unit vector $v_2$ that maximizes the 
-    variance of $X^{\top} v$ subject to the constraint that $v_2$ is orthogonal to $v_1$: 
-    \begin{equation}
-        v_2 \in \arg \max_{v \in \R^p, \|v\|_2 = 1, v^{\top} v_1 = 0} \Var(X^{\top} v)
-    \end{equation}
-
-    In general, blah 
-
-    The $k$-th population principal component score is defined as the random variable
-    \begin{equation}
-        Z_k = (X - \mu)^{\top} v_k
-    \end{equation}
-
-    \begin{proposition}
-        Suppose $X \in \R^p$ is a random vector with mean $\mu$ and covariance matrix $\Sigma$.
-        Suppose that the eigenvalues of $\Sigma$ are distinct and ordered as 
-        $\lambda_1 > \lambda_2 > \cdots > \lambda_p > 0$ with corresponding eigenvectors $v_1, v_2, \ldots, v_p$. 
-        Then the population principal component directions are given by the eigenvectors of $\Sigma$, and the population
-        principal component scores satisfy $\Var(Z_k) = \lambda_k$ for $k = 1, 2, \ldots, p$ and $\Cov(Z_k, Z_j) = 0$ for $k \neq j$.
-    \end{proposition}
-    \begin{proof}
-        TODO
-    \end{proof}
-
-    EXAMPLE with $\mathcal{N}(0, \Sigma)$ 
-
-    Statistical interpretation (signal plus noise)
-
-    Sample PCs
 \end{definition}
 
+\medskip
+
+Note that $\Var(X^{\top} v) = v^{\top} \Sigma v$. 
+
+\medskip 
+
+The \textbf{second population principal component direction} is a unit vector $v_2$ that maximizes the 
+variance of $X^{\top} v$ subject to the constraint that $v_2$ is orthogonal to $v_1$: 
+\begin{equation}
+    v_2 \in \arg \max_{v \in \R^p, \|v\|_2 = 1, v^{\top} v_1 = 0} \Var(X^{\top} v)
+\end{equation}
+
+In general, the $k$-th population principal component direction is a unit vector $v_k$ that maximizes the variance of $X^{\top} v$ subject to the constraint that $v_k$ is orthogonal to all previous principal component directions. 
+
+The $k$-th \textbf{population principal component score} is defined as the random variable
+\begin{equation}
+    Z_k = (X - \mu)^{\top} v_k
+\end{equation}
+
+\begin{proposition}
+    Suppose $X \in \R^p$ is a random vector with mean $\mu$ and covariance matrix $\Sigma$.
+    Suppose that the eigenvalues of $\Sigma$ are distinct and ordered as 
+    $\lambda_1 > \lambda_2 > \cdots > \lambda_p > 0$ with corresponding eigenvectors $v_1, v_2, \ldots, v_p$. 
+    Then the population principal component directions are given by the eigenvectors of $\Sigma$, and the population
+    principal component scores satisfy $\Var(Z_k) = \lambda_k$ for $k = 1, 2, \ldots, p$ and $\Cov(Z_k, Z_j) = 0$ for $k \neq j$.
+\end{proposition}
+\begin{proof}
+    By the spectral theorem, $v_1, v_2, \ldots, v_p$ form an orthonornal basis of $\R^p$. We start by finding the first population PC direction. 
+    Let $v \in \R^p$ be a unit vector, write 
+    \begin{equation}
+        v = \sum_{j=1}^p \alpha_j v_j, \quad \text{where } \sum_{j=1}^p \alpha_j^2 = 1.
+    \end{equation}
+    Then we have 
+    \begin{equation}
+        \begin{aligned}
+            v^{\top} \Sigma v &= v^{\top} \left( \sum_{j=1}^p \lambda_j v_j v_j^{\top} \right) v \\
+            &= \sum_{j=1}^p \lambda_j (v_j^{\top} v)^2 \\
+            &= \sum_{j=1}^p \lambda_j \alpha_j^2 \\
+            &\leq \lambda_1 
+        \end{aligned}
+    \end{equation}
+    with equality if and only if $v = v_1$. This shows that $v_1$ is the first population PC direction. 
+
+    \medskip 
+
+    Now suppose inductively, that $v_1, \ldots, v_{k-1}$ are the first $k-1$ population PC directions. To find the $k$-th 
+    population PC direction, let $v$ denote a unit vector and write 
+    \begin{equation}
+        v = \sum_{j=k}^p \alpha_j v_j, \quad \text{where } \sum_{j=k}^p \alpha_j^2 = 1.
+    \end{equation}
+    Then we have 
+    \begin{equation}
+        v^{\top} \Sigma v = \sum_{j=k}^p \alpha_j^2 \lambda_j \leq \lambda_k,
+    \end{equation}
+    with equality if and only if $v = v_k$. 
+
+    \medskip
+
+    Then $\Var(Z_k) = v_k^{\top} \Sigma v_k = \lambda_k$ and 
+    \begin{equation}
+        \Cov(Z_k, Z_j) = E(v_k^{\top} (X - \mu) (X - \mu)^{\top} v_j ) = v_k \Sigma v_j = 0.
+    \end{equation}
+\end{proof}
+
+\begin{definition}[Total variance]
+    The \textbf{total variance} of a random vector $X \in \R^p$ is defined as 
+    \begin{equation}
+        \sum_{j=1}^p \Var(X_j) = \tr(\Sigma)
+    \end{equation}
+\end{definition}
+
+\begin{definition}[Proportion of variance explained]
+    The \textbf{proportion of variance explained} (PVE) by the first $k$ population principal components is defined as 
+    \begin{equation}
+        \text{PVE}_k = \frac{\sum_{j=1}^k \Var(Z_j)}{\tr(\Sigma)} = \frac{\sum_{j=1}^k \lambda_j}{\sum_{j=1}^p \lambda_j}
+    \end{equation}
+\end{definition}
+
+\begin{example}
+    Let $X \sim \mathcal{N}(0, \Sigma)$, where 
+    \begin{equation}
+        \Sigma = \begin{pmatrix}
+            1 & 0.9 \\
+            0.9 & 1
+        \end{pmatrix}
+    \end{equation}
+    Find the population principal component directions and the distribution of the scores. What is $\text{PVE}_1$? 
+\end{example}
+
+\begin{proof}[Solution]
+    TODO
+\end{proof}
+
+Signal plus noise model 
+
+\subsection{Sample principal components}
+
+Now we will suppose that we have $n$ i.i.d. samples $X_1, \ldots, X_n \in \R^p$ from a distribution with mean $\mu$ and covariance $\Sigma$. 
+
+\medskip 
+
+The sample covariance matrix is defined as
+\begin{equation}
+    \hat{\Sigma} = \frac{1}{n} \sum_{i=1}^n (X_i - \bar{X})(X_i - \bar{X})^{\top}, \quad \bar{X} = \frac{1}{n} \sum_{i=1}^n X_i.
+\end{equation}
+Sometimes the unbiased sample covariance is used, which instead divides by $n-1$. 
+
+\medskip
+
+The sample PCs are \textit{estimators} of the population PCs obtained by using $\hat{\Sigma}$ as a plug-in estimator for $\Sigma$. 
+By Proposition REF, this implies that the $k$-th sample PC direction $\hat{v}_k$ is the $k$-th eigenvector of $\hat{\Sigma}$, and the $k$-th sample PC score is given by
+\begin{equation}
+    \hat{Z}_{ik} = (X_i - \bar{X})^{\top} \hat{v}_k
+\end{equation}
+
+\subsection{Singular value decomposition}
 
 
 
