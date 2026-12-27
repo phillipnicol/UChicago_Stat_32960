@@ -19,9 +19,13 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{example}[theorem]{Example}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
+\newcommand{\X}{\mathbb{X}}
+\newcommand{\as}{\xrightarrow{\mathrm{a.s.}}}
+\newcommand{\iid}{\overset{\mathrm{iid}}{\sim}}
 \DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\tr}{tr}
@@ -44,8 +48,8 @@
 \clearpage
 \input{../lectures/02-pca}
 \clearpage
-\input{../lectures/03-svd}
+\input{../lectures/03-statistical-pca}
 \clearpage
-\input{../lectures/04-random-matrix-theory}
+\input{../lectures/04-high-dim-pca}
 
 \end{document}

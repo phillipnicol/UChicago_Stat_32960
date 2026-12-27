@@ -4,3 +4,102 @@
 \label{sec:introduction}
 
 % Add lecture content here.
+
+Given observations $x_1, \ldots, x_n \in \R^p$, 
+a \textbf{dimension reduction} method aims to produce 
+a representation $z_1, \ldots, z_n \in \R^k$, with $k < p$, 
+that retains some feature of interest. 
+
+\medskip
+
+The feature of interest could be to preserve the original
+geometry of the $x_i$, the retain a large proportion of the variance 
+in the original data, or to recover a latent variable. 
+
+\begin{example}
+    Here $n = 1037$, and $x_i \in \R^{197146}$ (the number of filtered SNPs). 
+    $x_{ij} \in \{0, 1, 2\}$ based on the copies of the SNP. 
+\end{example}
+
+Given a set of $n$ vectors $x_1, \ldots, x_n \in \R^d$, our goal
+could be to construct a map $f: \R^d \to \R^k$ that preserves pairwise distances well: 
+
+\begin{equation}
+    (1 -  \varepsilon)\| x_i - x_j \| \leq \|f(x_i) - f(x_j) \| \leq (1+\varepsilon) \| x_i - x_j \|, \quad \forall x_i, x_j
+\end{equation}
+
+\begin{theorem}
+    For every $n \geq 2$, there exists a set of points $x_1, \ldots, x_n$, such that \textit{any} 
+    $f: \R^p \to \R^k$ satisfying 
+    must have $k \geq \log(n)$. 
+\end{theorem}
+
+\begin{example}[Mercator projection]
+    
+\end{example}
+
+The first several weeks of the course will consider the following model:
+
+\begin{equation}
+    x_i = \mu + \theta v z_i + \varepsilon_i 
+\end{equation}
+
+where $\mu, v \in \R^p$, $z_i \in \R$ and $\varepsilon_i$ are noise. 
+
+\medskip 
+
+Can we consistently estimate $v$? In low dimensions, yes. 
+In high dimensions, where $n, p \to \infty$ in such a way that $p/n \to c$, no! Informally, 
+we will prove that if $\theta$ is below a particular \textit{critical point}, then an estimated 
+$\hat{v}$ will be asymptotically orthogonal to the true value: 
+\begin{equation}
+    (\hat{v}^{\top} v)^2 \as 0 
+\end{equation}
+Above the critical point, $(\hat{v}^{\top} v)^2$ converges almost surely to
+a value between $(0, 1)$. In particular, $\hat{v}$ is inconsistent for $v$ for any 
+value of $\theta$ in this regime. This 
+high-dimensional inconsistency motivatives the need to impose structure on $v$, such as 
+non-negativity, sparsity, or to assume entries of $v$ are drawn from some prior. 
+
+\medskip 
+
+The model in REF assumes that the $\E(x_i | z_i)$ is a linear function. 
+However, it is possible that there is a non-linear relationship
+between the low-dimensional latent variable and the data: 
+
+\begin{equation}
+    x_i = h(z_i) + \varepsilon_i
+\end{equation}
+
+where $h: \R \to \R^p$. This precise formulation is 
+closely related to principal curves (REF) or autoencoders. 
+
+
+
+
+\begin{example}[Isomap spatial transcriptomics]
+    
+\end{example}
+
+\begin{example}[tSNE debate]
+    A very popular non-linear method for
+    producing $z_1, \ldots, z_n \in \R^2$ is tSNE (REF)
+    or the related UMAP (REF). Since 2008, tSNE has been 
+    cited approximated 75,000 times. These methods 
+    produce a complicated embedding function $f$ that are more difficult
+    to interpret than linear methods. As a result, their use has been 
+    heavily criticized in genetic and single-cell genomic studies (REF, REF, REF). 
+
+    \medskip
+
+    For example, in the All of Us Study REF, UMAP was applied to genetic data and colored 
+    according to self-reported race. 
+\end{example}
+
+At the end of the class, with time permitting, we may explore the following
+areas of active research: 
+
+\begin{itemize}
+    \item \textbf{Multi-view data: } Instead of a single
+    \item \textbf{Tensors: }
+\end{itemize}

@@ -1,0 +1,116 @@
+% Build from this directory with latexmk -pdf intro.tex
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\definecolor{maroon}{HTML}{800000}
+\setbeamercolor{structure}{fg=maroon}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{../../figures/}}
+
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\Var}{Var}
+
+\title{Topics in dimensionality reduction}
+\subtitle{Lecture 1. Introduction}
+\author{Phillip Nicol}
+\institute{University of Chicago \quad STAT 32960}
+\date{Winter 2027}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+
+\end{frame}
+
+\begin{frame}{What is dimension reduction?}
+
+\end{frame}
+
+\begin{frame}
+
+\end{frame}
+
+\begin{frame}{How would you plot 197,146 genetic variants?}
+  For each of $n=1{,}037$ people, we record a genotype vector
+  \[
+    x_i \in \{0,1,2\}^{197{,}146}.
+  \]
+  Each entry counts copies of a particular allele at one site.
+
+  \bigskip
+  Suppose we want to represent each person by a point in the plane.
+  What would we want nearby points to have in common?
+\end{frame}
+
+\begin{frame}{What should dimension reduction preserve?}
+  We seek a representation $z_i \in \R^k$ of each observation
+  $x_i \in \R^p$, where $k < p$.
+
+  \bigskip
+  \begin{itemize}
+    \setlength{\itemsep}{0.8em}
+    \item How closely do distances between the $z_i$ approximate
+          distances between the $x_i$?
+    \item How accurately can we reconstruct $x_i$ from $z_i$?
+    \item Can we recover an underlying variable that explains
+          the variation in the data?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-dimensional representation from PCA recovers ``Map of Europe"}
+
+\end{frame}
+
+\begin{frame}{Can we always approximate distances in the original dataset?}
+
+\end{frame}
+
+\begin{frame}
+THM
+\end{frame}
+
+\begin{frame}{Even from 3D to 2D, we lose information}
+
+\end{frame}
+
+\begin{frame}
+\begin{equation}
+  x_i = \mu + v z_i + \varepsilon_i  
+\end{equation}
+\end{frame}
+
+\begin{frame}
+  Asymptotics 
+\end{frame}
+
+\begin{frame}
+  \begin{equation}
+    x_i = h(z_i) + \varepsilon_i 
+  \end{equation}
+  with $h: \R \to \R^p$ 
+\end{frame}
+
+\begin{frame}{A challenge in spatial transcriptomics data}
+
+\end{frame}
+
+\begin{frame}
+Blah 
+\end{frame}
+
+\begin{frame}{tSNE and UMAP}
+
+\end{frame}
+
+\begin{frame}{The UMAP debate}
+
+\end{frame}
+
+
+
+\end{document}

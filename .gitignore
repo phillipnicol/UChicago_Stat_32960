@@ -41,3 +41,8 @@ notes/*.pdf
 
 # Keep the compiled syllabus in the repository
 !syllabus/syllabus.pdf
+
+# Keep only R scripts in examples, including nested folders
+/examples/**
+!/examples/**/
+!/examples/**/*.[Rr]

@@ -1,0 +1,179 @@
+% !TeX root = ../notes/stat_32960.tex
+
+\section{High-dimensional PCA}
+\label{sec:random-matrix-theory}
+
+% Add lecture content here.
+
+Intro 
+
+\subsection{Marchenko-Pastur law}
+
+\begin{definition}[Empirical spectral distribution]
+    Let $A \in \R^{p \times p}$ be a symmetric matrix with eigenvalues
+    $\lambda_1, \ldots, \lambda_p$ (counted with multiplicity). The \textbf{empirical spectral distribution} (ESD) is the probability measure
+    \begin{equation}
+        \mu_A = \frac{1}{p} \sum_{j=1}^p \delta_{\lambda_j}
+    \end{equation}
+
+    Interested in behavior under the null of no signal. 
+
+    \begin{definition}[Almost sure weak convergence]
+        Let $\mu_1, \mu_2, \ldots$ be a sequence of random probability measures on $\R$, and let 
+        $\mu$ be a deterministic probability measure on $\R$. $\mu_n$ converges weakly to $\mu$ almost surely, denoted 
+        \begin{equation}
+            \mu_n \Rightarrow \mu \quad \text{a.s.,}
+        \end{equation}
+        if, with probability $1$, for every bounded continuous function $f: \R \to \R$, 
+        \begin{equation}
+            \int f(x) d\mu_n(x) \to \int f(x) d \mu(x) 
+        \end{equation}
+    \end{definition}
+\end{definition}
+
+\begin{theorem}[Marchenko-Pastur, ]
+    Let $Z \in \R^{n \times p}$ denote a random matrix with iid entries satisfying 
+    \begin{equation}
+        \E(Z_{ij}) = 0, \quad \E(Z_{ij}^2) = 1
+    \end{equation}
+    Suppose that $n, p \to \infty$ such that $p/n \to \gamma \in (0, \infty)$. Let $\mu_{\hat{\Sigma}}$ denote the ESD of 
+    the sample covariance matrix $\hat{\Sigma} = \frac{1}{n} Z^{\top} Z$. Then $\mu_{\hat{\Sigma}}$ converges weakly almost surely to 
+    the probability measure $\mu_{\gamma}$, with 
+    \begin{equation}
+        d \mu_{\gamma}(x) = TODO
+    \end{equation}
+\end{theorem}
+
+\begin{theorem}[Bai-Yin, ]
+    \begin{equation}
+        \lambda_1 \as (1 + \sqrt{\gamma})^2 
+    \end{equation}
+\end{theorem}
+
+\subsection{Eigenvalue phase transition}
+
+\begin{theorem}
+    Suppose that $X_1, \ldots, X_n \iid \mathcal{N}(0, \Sigma)$, with 
+    \begin{equation}
+        \Sigma = I_p + \theta vv^{\top}
+    \end{equation}
+    with $\theta > 0$ fixed and $v \in \R^p$ a unit vector. Let $\hat{\lambda}_1$ denote the 
+    largest eigenvalue of 
+    \begin{equation}
+        \hat{\Sigma} = \frac{1}{n} X_i X_i^{\top}. 
+    \end{equation}
+    Suppose that $n, p \to \infty$ such that $p/n \to \gamma \in (0, \infty)$. Then 
+    \begin{equation}
+        \hat{\lambda}_1 \as \rho_{\gamma}(\theta) := \begin{cases}
+        (1 + \sqrt{\gamma})^2, \quad &\theta \leq \sqrt{\gamma} \\
+        (1 + \theta)(1 + \frac{\gamma}{\theta}), \quad &\theta > \sqrt{\gamma}
+        \end{cases}
+    \end{equation}
+\end{theorem}
+
+\begin{lemma}[Rank-one perturbation]
+    Let $W \in \R^{p \times p}$ be a symmetric matrix with eigenvalues 
+    $\mu_1 \geq \ldots \geq \mu_n$ and corresponding orthonormal eigenvectors $q_1, \ldots, q_n$. 
+    Let $z \in \R^n$ satisfy $q_1^{\top} z \neq 0$ and let $a > 0$. Then the largest eigenvalue of 
+    \begin{equation}
+        A = W + a zz^{\top}
+    \end{equation}
+    is the unique solution to the equation 
+    \begin{equation}
+        z^{\top} (\lambda I_n - W)^{-1} z = \frac{1}{a}, \quad \lambda > \mu_1 
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    First, we show that the largest eigenvalue is larger than $\mu_1$: 
+    \begin{equation}
+        \lambda_1(A) \geq q_1^{\top} A q_1 = \mu_1 + a(q_1^{\top} z)^2 > \mu_1. 
+    \end{equation}
+    
+    Now let $u$ be a unit eigenvector corresponding to $\lambda_1(A)$. Then 
+    \begin{equation}
+        (W + a zz^{\top}) u = \lambda_1(A) u
+    \end{equation}
+    Rearranging gives 
+    \begin{equation}
+        u = a(z^{\top} u) (\lambda_1(A) I_n - W)^{-1} z. 
+    \end{equation}
+    Multiplying both sides by $z^{\top}$ gives 
+    \begin{equation}
+        z^{\top}  (\lambda_1(A) I_n - W)^{-1} z = \frac{1}{a}
+    \end{equation}
+    To show uniqueness, define 
+    \begin{equation}
+        g(\lambda) = 
+    \end{equation}
+\end{proof}
+
+In our setting, $W = \frac{1}{n} ZZ^{\top}$, $z \sim \mathcal{N}(0, I_n)$, $a = \frac{1+\theta}{n}$ and $q_1^{\top} z \neq 0$ with probability $1$. As a consequence, $\hat{\lambda}_1$ is, almost surely, the unique solution to 
+\begin{equation}
+    \frac{1}{1 + \theta} = \frac{1}{n} z^{\top} (\lambda I_n - W)^{-1} z := g_n(\lambda), \quad \lambda > \lambda_1(W). 
+\end{equation}
+
+Roadmap: 
+\begin{equation}
+    \frac{1}{n} z^{\top} R_n(\lambda) z \approx \frac{1}{n} \tr(R_n(\lambda)) \approx m_{\gamma}(\lambda)
+\end{equation}
+
+Then we look for solutions to $m_{\gamma}(\lambda) = 1/(1+\theta)$ with $\lambda > b_{\gamma}$. 
+
+
+
+\begin{lemma}[Pointwise convergence of the resolvent quadratic form]
+    Let $W = \frac{1}{n} ZZ^{\top}$, where $Z \in \R^{n \times (p-1)}$ has iid standard Gaussian entries,
+    and let $z \sim \mathcal{N}(0, 1)$, independently of $Z$. Suppose that $p/n \to \gamma \in (0, \infty)$. Then, for any fixed $\lambda > b_{\lambda}$, 
+    \begin{equation}
+        \frac{1}{n} z^{\top} R_n(\lambda) z \as m_{\gamma}(\lambda). 
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    We establish the result in two steps: 
+    \begin{itemize}
+        {\item \textbf{Step 1.} Show that 
+            \begin{equation}
+                \frac{1}{n} z^{\top} R_n(\lambda) z - \frac{1}{n} \tr(R_n(\lambda)) \as 0 
+            \end{equation}
+        }
+        {\item \textbf{Step 2.} Show that 
+            \begin{equation}
+                \frac{1}{n} \tr(R_n(\lambda))  \as m_{\gamma}(\lambda) 
+            \end{equation}
+        }
+    \end{itemize}
+
+    \textbf{Step 2:} 
+    \begin{align}
+        \frac{1}{n} \tr(R_n(\lambda)) &= \frac{1}{n} \sum_{i=1}^n \frac{q_i q_i^{\top}}{\lambda - \mu_i} \\
+        &= \int \frac{1}{\lambda - x} d\mu_W(x)
+    \end{align}
+    We cannot immediately conclude that this converges almost surely to $m_{\gamma}(\lambda)$, because $f(x) = 1/(\lambda - x)$ is unbounded at $x = \lambda$. 
+    However, we can replace $f(x)$ with $f_{\delta}(x)$, where 
+    \begin{align}
+        f_{\delta}(x) = \begin{cases}
+            \frac{1}{\lambda - x} & \quad x \leq b_{\max} + \delta \\
+            \frac{1}{\lambda - b_{\max} - \delta} & \quad x > b_{\max} + \delta 
+        \end{cases}
+    \end{align}
+    For sufficiently large $n$, $\lambda_1(W) < b_{\max} + \delta$ almost surely (by the Bin- theorem),
+    and conditional on this event,
+    \begin{align}
+        \int \frac{1}{\lambda - x} d \mu_W(x) &= \int f_{\delta}(x) d\mu_W \\
+        &\as \int f_{\delta}(x) d \underline{\mu}(x) \\
+        &= \int \frac{1}{\lambda - x} d\underline{\mu}(x). 
+    \end{align}
+\end{proof}
+
+\begin{proposition}
+    For $x > b_{\max}$, 
+    \begin{equation}
+        m_{\gamma}(x) = 
+    \end{equation}
+    Furthermore, 
+\end{proposition}
+
+
+\subsection{Eigenvector phase transition}

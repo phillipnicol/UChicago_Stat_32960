@@ -105,10 +105,32 @@ The $k$-th \textbf{population principal component score} is defined as the rando
 \end{example}
 
 \begin{proof}[Solution]
-    TODO
+    By inspection, we can see that $(1, 1)$ and $(1,-1)$ are an orthogonal basis of eigenvectors. So $v_1 = (1/\sqrt{2}, 1/\sqrt{2})$ and $v_2 = (1/\sqrt{2}, -1/\sqrt{2})$ are the population PC directions. 
+    The corresponding eigenvalues are $1.9$ and $0.1$. The distribution of the
+    first PC score is $\mathcal{N}(0, 1.9)$ and the second score has a $\mathcal{N}(0, 0.1)$ distribution. 
+    $\text{PVE}_1 = 0.95$. 
 \end{proof}
 
-Signal plus noise model 
+\begin{example}[Spiked covariance]
+    Let $v \in \R^p$ be a fixed unit vector. Suppose that
+    \begin{equation}
+        X_i = \sqrt{\theta} u_i v + z_i 
+    \end{equation}
+    where $u_i \in \R$ are iid and satisfy $\E(u_i) = 0$ and $\Var(u_i) = 1$. The $z_i \in \R^p$
+    are iid (and independent of $u_i$) and satisfy $\E(z_i) = 0$ and $\Cov(z_i) = I_p$. What 
+    is the first population PC direction and score? 
+\end{example}
+
+\begin{proof}[Solution]
+    \begin{align}
+        \Sigma &= \E(X_i X_i^{\top}) \\
+        &= \theta vv^{\top} + I_p
+    \end{align}
+    Therefore, the first principal component direction is $v$, and the score is 
+    \begin{equation}
+        X_i^{\top} v = \sqrt{\theta} u_i + z_i^{\top} v
+    \end{equation}
+\end{proof}
 
 \subsection{Sample principal components}
 
@@ -130,28 +152,201 @@ By Proposition REF, this implies that the $k$-th sample PC direction $\hat{v}_k$
     \hat{Z}_{ik} = (X_i - \bar{X})^{\top} \hat{v}_k
 \end{equation}
 
-EXAMPLE 
+\begin{example}
+    The \texttt{iris} dataset in R contains measurements of 150 flowers,
+    50 from each of three species. Apply PCA to sepal length, sepal width,
+    and petal length. Plot the first two sample PC scores for each flower,
+    coloring the points by species. What percentage of the total variance
+    does the first PC explain?
+\end{example}
+
+\begin{solution}
+    All three measurements are in centimeters. We center each variable
+    and retain its original scale. The columns of \texttt{fit\$rotation}
+    are the sample PC directions. Row $i$ of \texttt{fit\$x} contains
+    the scores for flower $i$. Note that \texttt{prcomp} in R divides by $n-1$
+    by default. 
+\begin{small}
+\begin{verbatim}
+X <- iris[, c("Sepal.Length", "Sepal.Width", "Petal.Length")]
+fit <- prcomp(X, center = TRUE, scale. = FALSE)
+fit$rotation
+Z <- fit$x
+head(Z)
+
+n <- nrow(X)
+lambda <- fit$sdev^2 * (n - 1) / n
+pct <- 100 * lambda / sum(lambda)
+round(pct[1], 2)
+
+plot(lambda, type = "b", xlab = "PC", ylab = "Sample eigenvalue")
+cols <- c("#0072B2", "#D55E00", "#008564")
+sp <- iris$Species
+plot(Z[, 1], Z[, 2], col = cols[sp], pch = 16, ylim = c(-1.5, 2),
+     xlab = "PC1", ylab = "PC2")
+legend("top", levels(sp), col = cols, pch = 16, horiz = TRUE, bty = "n")
+\end{verbatim}
+\end{small}
+    \begin{center}
+        \includegraphics[width=.47\linewidth]{02-scree.pdf}\hfill
+        \includegraphics[width=.52\linewidth]{02-iris-scores.pdf}
+    \end{center}
+
+    The first PC explains $92.46\%$ of the total variance, and separates
+    the species, even though PCA was not given these species labels. 
+\end{solution}
 
 \subsection{Singular value decomposition}
 
-In practice, 
+Now, we let $X \in \R^{n \times p}$ denote a data matrix. 
 
-\begin{definition}
-    SVD 
+\begin{definition}[Singular value decomposition]
+    Let $m = \min(n, p)$. Then the \textbf{singular value decomposition} of $X$ is 
+    \begin{equation}
+        X = U D V^{\top}
+    \end{equation}
+    where 
+    \begin{itemize}
+        \item $U \in \R^{n \times m}$ has orthonormal columns.
+        \item $D \in \R^{m \times m}$ is diagonal with $d_1 \geq \ldots \geq d_m \geq 0$. 
+        \item $V \in \R^{p \times m}$ has orthonormal columns. 
+    \end{itemize}
 \end{definition}
 
+In other words, 
 
-\begin{definition}[Truncated SVD]
-    SVD 
-\end{definition}
+\begin{equation}
+    X = \sum_{j=1}^m d_j u_j v_j^{\top}
+\end{equation}
 
-Connection between PCA and SVD 
+where $u_j$ and $v_j$ are the $j$-th columns of $U$ and $V$, respectively. 
 
 \medskip 
 
-Eckhart-young theorem 
+\subsubsection{Low rank approximation}
+
+The rank $k$ \textbf{truncated SVD} is obtained by retaining only the first $k$ terms: 
+
+\begin{equation}
+    X_k = \sum_{j=1}^k d_j u_j v_j^{\top}
+\end{equation}
+
+We would like to know how close $X_k$ is to $X$. 
 
 \medskip 
+
+\begin{definition}[Frobenius norm]
+    For a matrix $A \in \R^{n \times p}$, 
+    \begin{equation}
+        \| A \|_F = \sqrt{\sum_{i=1}^n \sum_{j=1}^p A_{ij}^2 }
+    \end{equation}
+\end{definition}
+
+\begin{definition}[Operator norm]
+    For a matrix $A \in \R^{n \times p}$, its operator norm is defined as 
+    \begin{equation}
+        \| A \|_{\text{op}} = \sup_{x \in \R^p, \| x\|_2 = 1} \| A x \|_2 
+    \end{equation}
+\end{definition}
+
+\begin{lemma}
+    Let $A \in \R^{n \times p}$ have rank $r$ and singular values
+    $d_1 \geq \ldots \geq d_m \geq 0$. Then 
+    \begin{enumerate}
+        \item $\| A \|_{\text{op}} = \sqrt{\lambda_{\max}(A^{\top} A)} = d_1$. 
+        \item $\| A \|_F = \sqrt{\tr(A^\top A)} = \sqrt{\sum_{j=1}^m d_j^2}$. 
+        \item $\| A \|_{\text{op}} \leq \| A \|_F \leq \sqrt{r} \| A \|_{\text{op}}$. 
+        \item If $A$ is positive semidefinite, then $\|A \|_{\text{op}} = \lambda_{\max}(A)$. 
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    1. $\| A \|_{\text{op}}^2 = \sup_{\|x\|_2 = 1} x^{\top} A^{\top} A x = \lambda_{\max}(A^{\top} A)$. Noticing that 
+    $A^{\top} A = VD^2 V^{\top}$ shows that $\lambda_{\max}(A^{\top} A) = d_1^2$. 
+    
+    \medskip 
+
+    2. This is immediate using the cyclic property of trace. 
+
+    \medskip 
+
+    3. Because $A$ is rank $r$, exactly $r$ singular values are non-zero. Then $d_1^2 \leq \sum_{j=1}^m d_j^2 \leq r d_1^2$.
+
+    \medskip 
+
+    4. This follows because $d_1 = |\lambda_{\max}(A)| = \lambda_{\max}(A)$. 
+\end{proof}
+
+
+Applying the lemma to $X-X_k$ gives 
+\[
+    \|X-X_k\|_{\text{op}} = d_{k+1},
+    \qquad \|X-X_k\|_F^2 = \sum_{j=k+1}^m d_j^2.
+\]
+
+\medskip 
+
+In fact, the following result establishes that $\X_k$ is the optimal
+approximation to $\X$ in the sense of minimizing the reconstruction error: 
+
+\begin{theorem}[Eckart--Young]
+    Let $\X \in \R^{n \times p}$ have singular values $d_1 \geq d_2 \geq \ldots \geq d_m \geq 0$. 
+    Let $\X_k$ denote its rank $k$ truncated SVD. Then, for $1 \leq k \leq m$, 
+    \begin{equation}
+        \min_{A: \text{rank}(A) \leq k} \| X - A \|_{\text{op}} = \|\X-\X_k\|_{\text{op}} = d_{k+1}
+    \end{equation}
+    and 
+    \begin{equation}
+        \min_{A: \text{rank}(A) \leq k} \| X - A \|_F^2 = \|\X-\X_k\|_F^2 = \sum_{j=k+1}^m d_j^2
+    \end{equation}
+\end{theorem}
+
+\begin{proof}
+    First we establish the result for operator norm. Let $A \in \R^{n \times p}$ have rank at most $k$. Then the vectors $Av_1, \ldots, Av_{k+1}$ are linearly dependent, and so there is a unit vector $x = \sum_{j=1}^{k+1} \alpha_j v_j$ such that 
+    $A x = 0$. Then 
+    \begin{align}
+        \| \X - A \|_{\text{op}}^2 &\geq \|(X - A)x \|_2^2 \\
+        &= \| \X x \|_2^2 \\
+        &= \sum_{j=1}^{k+1} \alpha_j^2 d_j^2 \\
+        &\geq d_{k+1}^2 \\
+        &= \| \X - \X_k \|_{\text{op}}^2 
+    \end{align}
+
+    \medskip 
+
+    Next, for Frobenius norm, define $R = X - A$. Suppose that 
+    $R$ has singular values $s_1 \geq \ldots \geq s_m \geq 0$, and
+    let $R_{j-1}$ denote the rank $(j-1)$ truncated SVD of $R$, with $R_0 = 0$. Observe that 
+    \begin{equation}
+        \text{rank}(A + R_{j-1}) \leq k + j - 1.
+    \end{equation}
+    Therefore, by the operator norm version of Eckhart-Young,
+    \begin{align}
+        s_j &= \| R - R_{j-1} \|_{\text{op}} \\
+        &= \| X - (A + R_{j-1}) \|_{\text{op}} \\
+        & \geq d_{k+j},
+    \end{align}
+    for $j = 1, \ldots, m-k$. Thus, 
+    \begin{align}
+        \| X - A \|_F^2 = \sum_{j=1}^m s_j^2 \\
+        &\geq \sum_{j=1}^{m-k} d_{k+j}^2 \\
+        &= \sum_{j=k+1}^m d_j^2 \\
+        &= \| X - X_k \|_F^2. 
+    \end{align}
+\end{proof}
+
+\subsubsection{Connection to PCA}
+
+Because $\X$ is column centered, we have $\frac{1}{n} \X^{\top} \X = \hat{\Sigma}$. Thus, it follows 
+that the right singular vectors $\X$ contain the (sample) principal component directions. Furthermore,
+the left singular vectors, scaled by the corresponding singular value, contain the (sample) principal component scores:
+
+
+
+
+
+\medskip 
+
+
 
 
 

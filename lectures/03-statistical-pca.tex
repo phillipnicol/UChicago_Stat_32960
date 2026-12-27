@@ -1,0 +1,125 @@
+% !TeX root = ../notes/stat_32960.tex
+
+\section{Statistical theory of PCA}
+\label{sec:pca_theory}
+
+% Add lecture content here.
+
+INTRO 
+
+\subsection{Classical asymptotics}
+
+We begin by considering the asymptotic behavior 
+of the PC directions $\hat{v}_k$ as $n \to \infty$ and $p$ remains fixed.
+
+Because $\hat{v}_1$ and $v_1$ are invariant to sign, we need a measure of closeness that
+accounts for this. 
+
+\begin{equation}
+    \sin \angle(u,v) = \sqrt{1 - (u^{\top} v)^2}
+\end{equation}
+
+Note that the sine is invariant to sign changes in the vector: $\sin \angle(u,v) = \sin \angle(u, -v)$, and
+that $\sin \angle(u, v) = 0$ if $u = \pm v$. 
+
+\bigskip 
+
+As in the previous section, recall that $X_1, \ldots, X_n \in \R^p$ are a 
+random sample from a distribution with mean $\mu = 0$ and covariance $\Sigma$. 
+
+\begin{lemma}
+    \begin{equation}
+        \| \hat{\Sigma} - \Sigma \|_F \as 0
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    By LLN and the continuous mapping theorem
+    \begin{align}
+        \hat{\Sigma} &= \frac{1}{n} \sum_{i=1}^n X_i X_i^{\top} - \overline{X} \overline{X}^{\top} \\
+        &\as \E(X_1 X_1^{\top}) - \mu \mu^{\top} \\
+        &= \Sigma. 
+    \end{align}
+    The result follows because $\| \cdot \|_F$ is a continuous function of its entries. 
+\end{proof}
+
+\begin{lemma}[Weyl's inequality]
+    Let $A, B \in \R^{p \times p}$ be symmetric matrices. Then 
+    \begin{equation}
+        |\lambda_k(A) - \lambda_k(B)| \leq \| A - B \|_{\text{op}}
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    By the variational characterization,
+\end{proof}
+
+\begin{proposition}
+    $\hat{\lambda}_k \as \lambda_k$. 
+\end{proposition}
+
+\begin{proof}
+    By Weyl's inequality and lemma REF, 
+    \begin{equation}
+        | \hat{\lambda}_k - \lambda_k | \leq \| \hat{\Sigma} - \Sigma \|_{\text{op}} \leq \| \hat{\Sigma} - \Sigma \|_F \as 0
+    \end{equation}
+\end{proof}
+
+\begin{theorem}[Davis-Kahan]
+    Suppose that $\lambda_1 > \lambda_2$, then
+    \begin{equation}
+        \sin \angle(\hat{v}_1, v_1) \leq \frac{2 \| \hat{\Sigma} - \Sigma \|_{\text{op}}}{\lambda_1 - \lambda_2}
+    \end{equation} 
+\end{theorem}
+
+\begin{proof}
+    First, note that 
+    \begin{align}
+        \|(\Sigma - \lambda_1 I) \hat{v}_1 \|_2^2 &= \| \sum_{j=2}^p (\lambda_j - \lambda_1) v_j v_j^{\top} ) \hat{v}_1 \|_2^2  \\
+        &= \sum_{j=2}^p (\lambda_j - \lambda_1)^2 (\hat{v}_1^{\top} v_j)^2  \\
+        & \geq (\lambda_1 - \lambda_2)^2 \sum_{j=2}^p (\hat{v}_1^{\top} v_j)^2  \\
+        &= (\lambda_1 - \lambda_2)^2 \sin^2 \angle(\hat{v}_1, v_1)
+    \end{align}
+
+    On the other hand, by Weyl's inequality, 
+    \begin{align}
+        \| (\Sigma - \lambda_1 I) \hat{v}_1 \|_2 &= \| \Sigma \hat{v}_1 - \hat{\Sigma} \hat{v}_1 + \hat{\Sigma} \hat{v}_1 - \lambda_1 \hat{v}_1 \|_2 \\
+        &\leq \| (\Sigma - \hat{\Sigma}) \hat{v}_1 \|_2 + \| (\hat{\lambda}_1 - \lambda_1) \hat{v}_1 \|_2 \\
+        &\leq \| \hat{\Sigma} - \Sigma \|_{\text{op}} + | \hat{\lambda}_1 - \lambda_1| \\
+        &\leq 2 \| \hat{\Sigma} - \Sigma \|_{\text{op}}.
+    \end{align}
+    Combining the two inequalities yields the desired result. 
+\end{proof}
+
+\begin{corollary}
+    $\sin(\hat{v}_1, v_1) \as 0$. 
+\end{corollary}
+
+\begin{proposition}
+    If $X_1, \ldots, X_n \iid \mathcal{N}(0, \Sigma)$, then 
+    \begin{equation}
+        \sqrt{n}(\hat{\lambda}_1 - \lambda_1) \Rightarrow \mathcal{N}(0, 2\lambda_1^2)
+    \end{equation}
+\end{proposition}
+
+\begin{proposition}
+    CLT for $\hat{v}_1$ 
+\end{proposition}
+
+
+\subsection{Non-asymptotic analysis}
+
+\begin{proposition}[Covariance concentration]
+    Suppose that $X_1, \ldots, X_n \iid \mathcal{N}(0, \Sigma)$. Then, 
+    \begin{equation}
+        \| \hat{\Sigma} - \Sigma \|_{\text{op}} \leq \| \Sigma \|_{\text{op}} \left( \sqrt{\frac{p+t}{n}} + \frac{p+t}{n} \right)
+    \end{equation}
+    with probability at least $1 - 2 e^{-t}$. 
+\end{proposition}
+
+\begin{corollary}
+    \begin{equation}
+        \sin \angle(\hat{v}_1, v_1) \leq C \frac{\lambda_1}{\lambda_1 - \lambda_2} \sqrt{\frac{ p +t}{n}} 
+    \end{equation}
+\end{corollary}
+
