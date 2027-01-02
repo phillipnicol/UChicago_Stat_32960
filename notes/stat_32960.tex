@@ -4,6 +4,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,useprefix=true]{biblatex}
+\addbibresource{../references.bib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
@@ -19,6 +21,10 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{assumption}[theorem]{Assumption}
 \newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
 
 \newcommand{\R}{\mathbb{R}}
@@ -51,5 +57,8 @@
 \input{../lectures/03-statistical-pca}
 \clearpage
 \input{../lectures/04-high-dim-pca}
+
+\clearpage
+\printbibliography[title={References}]
 
 \end{document}

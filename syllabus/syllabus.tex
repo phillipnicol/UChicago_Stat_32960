@@ -3,6 +3,10 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{multirow}
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,useprefix=true]{biblatex}
+\addbibresource{../references.bib}
+\newif\ifhasreferences
+\AtDataInput{\global\hasreferencestrue}
 \usepackage{hyperref}
 \usepackage[T1]{fontenc}
 
@@ -83,5 +87,7 @@ strong interest in research.
   \item \textbf{Week 8} Autoencoders
   \item \textbf{Week 9} Multi-view data, tensors
 \end{itemize}
+
+\ifhasreferences\printbibliography[title={References}]\fi
 
 \end{document}

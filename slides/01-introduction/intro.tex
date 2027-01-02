@@ -1,6 +1,8 @@
 % Build from this directory with latexmk -pdf intro.tex
 \documentclass[11pt,aspectratio=169]{beamer}
 
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,useprefix=true]{biblatex}
+\addbibresource{../../references.bib}
 \definecolor{maroon}{HTML}{800000}
 \setbeamercolor{structure}{fg=maroon}
 \setbeamerfont{frametitle}{series=\bfseries}
@@ -27,24 +29,31 @@
 
 \end{frame}
 
-\begin{frame}{What is dimension reduction?}
+\begin{frame}{Motivation: How would you plot 197,146 genetic variants?}
+  \textcite{novembre2008genes} measured genotypes of $n = 1387$ Europeans.
 
-\end{frame}
+  \medskip 
 
-\begin{frame}
+  In particular, for each individual, they obtained a genotype vector
 
-\end{frame}
-
-\begin{frame}{How would you plot 197,146 genetic variants?}
-  For each of $n=1{,}037$ people, we record a genotype vector
   \[
     x_i \in \{0,1,2\}^{197{,}146}.
   \]
   Each entry counts copies of a particular allele at one site.
 
   \bigskip
-  Suppose we want to represent each person by a point in the plane.
+  \pause 
+
+  Suppose we want to represent each person by a point in the plane $\R^2$.
   What would we want nearby points to have in common?
+\end{frame}
+
+
+\begin{frame}{What is dimension reduction?}
+  Given observations $x_1, \ldots, x_n \in \R^p$, 
+  a \textbf{dimension reduction} method aims to produce 
+  a low-dimensional representation $z_1, \ldots, z_n \in \R^k$, with $k \ll p$, that retains
+  some feature of interest. (Def, broad)
 \end{frame}
 
 \begin{frame}{What should dimension reduction preserve?}
@@ -62,55 +71,196 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Two-dimensional representation from PCA recovers ``Map of Europe"}
-
+\begin{frame}{PCA recovers a ``map of Europe'' in two dimensions}
+  \centering
+  \includegraphics[height=0.79\textheight]{01-novembre-europe.png}\par
+  {\scriptsize \href{https://doi.org/10.1038/nature07331}{Novembre et al. (2008), ``Genes mirror geography within Europe,'' \emph{Nature}, Fig.~1a.}\par}
 \end{frame}
 
 \begin{frame}{Can we always approximate distances in the original dataset?}
-
+  Given $\varepsilon > 0$, we might aim to identify a map $f: \R^p \to \R^k$ such that
+  \begin{equation}
+    (1 - \varepsilon) \| x_i - x_j \|_2 \leq \|f(x_i) - f(x_j) \|_2 \leq (1+\varepsilon)\| x_i - x_j \|_2
+  \end{equation}
+  for all pairs of observations $x_i, x_j$. 
 \end{frame}
 
 \begin{frame}
 THM
 \end{frame}
 
-\begin{frame}{Even from 3D to 2D, we lose information}
-
+\begin{frame}{Even reducing 3D to 2D introduces distortions}
+  \centering
+  \includegraphics[height=0.75\textheight]{01-mercator-tissot.png}\par
+  {\small Tissot's indicatrices on the Mercator projection. On the globe, each circle is 1,000 km across.\par}
+  {\scriptsize \href{https://commons.wikimedia.org/wiki/File:Mercator_with_Tissot's_Indicatrices_of_Distortion.svg}{Justin Kunimune, Wikimedia Commons}
+  (\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}).\par}
 \end{frame}
 
 \begin{frame}
+In the genetic example, let $z_i \in \R$ be the 
+geographic location of an individual (for simplicity, let's assume 1D). 
+
+\medskip
+
+We could assume the following generative model for $x_i$: 
 \begin{equation}
   x_i = \mu + v z_i + \varepsilon_i  
 \end{equation}
+\begin{itemize}
+  \item TODO 
+\end{itemize}
 \end{frame}
 
-\begin{frame}
+\begin{frame}{Principal component analysis}
+  PCA produces estimates $\hat{v}$ and $\hat{z}_i$
+  that are in some sense optimal. (We will make this precise later).
+
+  \medskip 
+
+  The first 3 weeks will focus on the statistical properties of these estimates: 
+  \begin{itemize}
+    \item Can we consistently estimate $v$?
+    \item Can we quantify uncertainty in these estimates? 
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{PCA: High-dimensional inconsistency}
   Asymptotics 
 \end{frame}
 
+\begin{frame}{Structured matrix factorization}
+  The lack of consistency in high-dimensions implies that we
+  typically must impose \textit{structure} on the $v$. For example, 
+  \begin{itemize}
+    \item Sparsity: only a subset of $v$ have non-zero entries (Sparse PCA). 
+    \item Non-gaussian component-wise distribution (Projection pursuit, ICA). 
+    \item Assume entries of $v$ are drawn (iid) from some prior distribution (empirical Bayes matrix factorization)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Non-linear dimension reduction}
+  The previous model assumes that $E(x_i | z_i)$ is a linear relationship. 
+  However, that is not always the case: 
+
+  \begin{center}
+    \includegraphics[width=.95\linewidth]{01-swiss-roll.png}
+  \end{center}
+\end{frame}
+
 \begin{frame}
+  A potential non-linear model could be the following:
   \begin{equation}
     x_i = h(z_i) + \varepsilon_i 
   \end{equation}
-  with $h: \R \to \R^p$ 
+  with $h: \R \to \R^p$ some smooth function. 
+  This particular formulation is related to \textit{principal curves} (CITE). 
 \end{frame}
 
 \begin{frame}{A challenge in spatial transcriptomics data}
-
+  How to separate genes with a localized versus radial pattern of spatial expression?
+  \begin{center}
+    \includegraphics[height=.72\textheight]{01-two_genes_examples.png}
+  \end{center}
 \end{frame}
 
-\begin{frame}
-Blah 
+\begin{frame}{Transformation to morphologically relevant coordinates}
+  \centering
+  \includegraphics[height=.86\textheight]{01-curve_demo_ephb4.png}
 \end{frame}
 
-\begin{frame}{tSNE and UMAP}
+\begin{frame}{$t$-SNE and UMAP}
+  Two non-linear dimension reduction methods have become standard in genomic studies: 
+  \begin{itemize}
+    \item $t$-distributed stochastic neighbor embedding ($t$-SNE): 
+    \item Uniform manifold approximation (UMAP): 
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{An example of a $t$-SNE plot}
+  \centering
+  \includegraphics[height=.79\textheight]{01-cao_tsne.png}\par
+  {\small Mouse embryonic cells, colored by Louvain cluster. \textcite[Fig.~2a]{cao2019organogenesis}.\par}
+\end{frame}
+
+\begin{frame}{$t$-SNE: Basic idea}
+  $t$-SNE produces an embedding $z_1, \ldots, z_n \in \R^k$ such that
+  the \textit{similarities} between pairs of observations $x_i$ and $x_j$ are close
+  to similarities between pairs of $z_i$ and $z_j$. 
+
+  \medskip 
+
+  The similarity between $z_i$ and $z_j$ is proportional to
+  \begin{equation}
+    (1 + \| z_i - z_j\|)^{-1}
+  \end{equation}
+  which is the density of a $t_1$ distribution (with location $z_i$). 
+
+  \medskip
+
+  Importantly, a map $f: \R^p \to \R^k$ is not explicitly defined. 
+
+  \medskip 
+
+  UMAP is a more complex algorithm (and faster), but typically performs quite similarly to $t$-SNE. 
 
 \end{frame}
 
 \begin{frame}{The UMAP debate}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.57\textwidth}
+      \centering
+      \includegraphics[height=.75\textheight]{01-all-of-us-2b.png}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      UMAP of genetic principal components, colored by self-reported ethnicity.
+
+      \medskip
+      \includegraphics[width=.76\linewidth]{01-all-of-us-legend.png}
+    \end{column}
+  \end{columns}
+  \centering
+  {\scriptsize \textcite[Fig.~2b]{allofus2024genomic}, cropped.
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\end{frame}
+
+\begin{frame}{The UMAP debate}
+  \centering
+  \raisebox{-.5\height}{\includegraphics[width=.475\linewidth,height=.83\textheight,keepaspectratio]{01-pritchard_tweet.png}}
+  \hspace{.025\linewidth}
+  \raisebox{-.5\height}{\includegraphics[width=.475\linewidth,height=.83\textheight,keepaspectratio]{01-pritchard_tweet2.png}}
+\end{frame}
+
+\begin{frame}{Admixture simulation}
+  \centering
+  \includegraphics[width=\linewidth]{01-admixture.png}\par
+  The outlined individual has 50\% ancestry from each population.
+\end{frame}
+
+\begin{frame}{UMAP/$t$-SNE Theory}
+  \centering
+  \includegraphics[height=.27\textheight]{01-theoretical_tsne.png}\par
+  \includegraphics[height=.51\textheight]{01-tsne_mnist.png}\par
+  {\scriptsize \textcite[Fig.~6]{cai2022tsne}.\par}
+\end{frame}
+
+\begin{frame}{Other potential topics}
+\begin{itemize}
+  \item \textbf{Deep learning.} Autoencoders as an approach for non-linear dimension reduction 
+  \item \textbf{Multiview learning.} Data from different contexts (e.g., different hospitals), but a common ``shared'' embedding is desired. 
+  \item \textbf{Tensors.} Methods when the observations themselves are matrices (or tensors). 
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Course logistics}
 
 \end{frame}
 
 
+
+\begin{frame}[allowframebreaks]{References}
+  \footnotesize
+  \printbibliography[heading=none]
+\end{frame}
 
 \end{document}

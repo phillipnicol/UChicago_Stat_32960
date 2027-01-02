@@ -336,9 +336,55 @@ approximation to $\X$ in the sense of minimizing the reconstruction error:
 
 \subsubsection{Connection to PCA}
 
-Because $\X$ is column centered, we have $\frac{1}{n} \X^{\top} \X = \hat{\Sigma}$. Thus, it follows 
-that the right singular vectors $\X$ contain the (sample) principal component directions. Furthermore,
-the left singular vectors, scaled by the corresponding singular value, contain the (sample) principal component scores:
+Because $\X$ is column centered, we have $\frac{1}{n} \X^{\top} \X = \hat{\Sigma}$. Furthermore, we
+can write the SVD of $\X$ as 
+\begin{equation}
+    \X = \hat{U} \hat{D} \hat{V}^{\top}
+\end{equation}
+where $\hat{D} \in \R^{m \times m}$ with $m = \min(n, p)$. 
+Therefore, 
+\begin{equation}
+    \hat{\Sigma} = \hat{V} \left( \frac{1}{n} \hat{D}^2 \right) \hat{V}^{\top}. 
+\end{equation}
+It follows that the left singular vectors $\hat{V}$ contain the principal component 
+directions and the variance of the principal component scores (eigenvalues)
+are obtained by squaring the singular values and dividing by $n$. 
+Furthermore, 
+\begin{equation}
+    \X \hat{V} = \hat{U} \hat{D},
+\end{equation}
+so the principal component scores are obtained from the left singular vectors (scaled by the corresponding singular value). 
+
+\medskip 
+
+\begin{remark}
+    There are fast algorithms for computing the rank-$k$ truncated SVD 
+    of a matrix that run in approximately $O(npk)$ time. See 
+\end{remark}
+
+The SVD connection also gives us an alternative way to characterize PCA
+in terms of \textit{reconstruction error}. In particular, given
+a unit vector $v$ and a single centered observation $x_i$, the reconstruction error is 
+\begin{equation}
+    \|x_i - \hat{x}_i \|_2^2 
+\end{equation}
+where $\hat{x}_i = vv^{\top} x_i$ (the projection onto the subspace spanned by $v$). 
+What choice of $v$ minimizes reconstruction error? This amounts to 
+\begin{align}
+    \arg \min_{\|v\|_2 = 1}\sum_{i=1}^n \| x_i - \hat{x}_i \|_2^2 &= \arg \min_{\|v\|_2 = 1} \| \X - \X vv^{\top} \|_F^2 \\
+    &\geq \| \X - \X \hat{v}_1 \hat{v}_1^{\top} \|_F^2 
+\end{align}
+
+Two views of PCA: 
+
+\begin{itemize}
+    \item \textbf{Variance maximization.} $\hat{v}_1$ is the direction such that the sample variance of $\X \hat{v}_1$ is maximized. 
+    \item {\textbf{Minimizing reconstruction error.} $\hat{v}_1$ is the value of $v$ that solves 
+        \begin{equation}
+            \arg \min_{\|v \|_2 = 1} \| \X - \X vv^{\top} \|_F^2 
+        \end{equation}
+    }
+\end{itemize}
 
 
 

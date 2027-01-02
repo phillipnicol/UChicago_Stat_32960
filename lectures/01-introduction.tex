@@ -17,7 +17,7 @@ geometry of the $x_i$, the retain a large proportion of the variance
 in the original data, or to recover a latent variable. 
 
 \begin{example}
-    Here $n = 1037$, and $x_i \in \R^{197146}$ (the number of filtered SNPs). 
+    In the study by \textcite{novembre2008genes}, $n = 1387$, and $x_i \in \R^{197146}$ (the number of filtered SNPs). 
     $x_{ij} \in \{0, 1, 2\}$ based on the copies of the SNP. 
 \end{example}
 
@@ -72,7 +72,7 @@ between the low-dimensional latent variable and the data:
 \end{equation}
 
 where $h: \R \to \R^p$. This precise formulation is 
-closely related to principal curves (REF) or autoencoders. 
+closely related to principal curves~\parencite{hastie1989curves} or autoencoders. 
 
 
 
@@ -83,8 +83,8 @@ closely related to principal curves (REF) or autoencoders.
 
 \begin{example}[tSNE debate]
     A very popular non-linear method for
-    producing $z_1, \ldots, z_n \in \R^2$ is tSNE (REF)
-    or the related UMAP (REF). Since 2008, tSNE has been 
+    producing $z_1, \ldots, z_n \in \R^2$ is tSNE~\parencite{vandermaaten2008tsne}
+    or the related UMAP~\parencite{mcinnes2018umap}. Since 2008, tSNE has been 
     cited approximated 75,000 times. These methods 
     produce a complicated embedding function $f$ that are more difficult
     to interpret than linear methods. As a result, their use has been 
